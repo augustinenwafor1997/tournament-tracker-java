@@ -1,0 +1,32 @@
+plugins {
+    id 'application'
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.openjfx:javafx-controls:21.0.4'
+    implementation 'org.openjfx:javafx-fxml:21.0.4'
+    implementation 'mysql:mysql-connector-java:8.0.34'
+    // if you prefer PostgreSQL, use: implementation 'org.postgresql:postgresql:42.6.0'
+}
+
+application {
+    mainClass = 'com.tracker.MainApp'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(18)
+    }
+}
+
+run {
+    // set JVM args for JavaFX if needed
+    jvmArgs = [
+            '--add-opens=javafx.graphics/javafx.scene=ALL-UNNAMED'
+    ]
+}
